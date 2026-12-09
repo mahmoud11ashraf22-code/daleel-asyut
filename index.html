@@ -756,7 +756,7 @@ function renderAuth(){
       <h2>أول مرة: اختار كلمة سر</h2>
       <p>إنت فاتح لينك الإعداد، فده الوقت اللي تحدد فيه كلمة السر. اللينك ده بيبطل بعد الحفظ.</p>
       <p>كلمة السر دي هتفتح لوحة الإدارة من أي موبايل. اختارها إنت ومتشاركهاش مع حد.</p>
-      <input id="np1" class="inp" type="password" placeholder="كلمة السر (٤ حروف أو أكتر)" autocomplete="new-password">
+      <input id="np1" class="inp" type="password" placeholder="كلمة السر (٦ حروف أو أكتر)" autocomplete="new-password">
       <input id="np2" class="inp" type="password" placeholder="تأكيد كلمة السر" autocomplete="new-password">
       <button class="btn-primary" id="setupBtn">تثبيت كلمة السر</button>
       <p class="hint" id="authErr"></p>`;
@@ -778,7 +778,7 @@ function renderAuth(){
 
 async function doSetup(){
   const p1 = $("#np1").value.trim(), p2 = $("#np2").value.trim();
-  if(p1.length < 4) return authErr("كلمة السر قصيرة، ٤ حروف على الأقل");
+  if(p1.length < 6) return authErr("كلمة السر قصيرة، ٦ حروف على الأقل");
   if(p1 !== p2) return authErr("كلمتين السر مش زي بعض");
   try{
     const d = await api("/rest/v1/setup", { pass: p1, token: CONFIG.setupToken });
@@ -822,7 +822,7 @@ function renderReset(){
     <p class="hint" id="authErr"></p>`;
   $("#resetBtn").onclick = async ()=>{
     const code = $("#rc").value.trim(), p1 = $("#np1").value.trim(), p2 = $("#np2").value.trim();
-    if(p1.length < 4) return authErr("كلمة السر قصيرة، ٤ حروف على الأقل");
+    if(p1.length < 6) return authErr("كلمة السر قصيرة، ٦ حروف على الأقل");
     if(p1 !== p2) return authErr("كلمتين السر مش زي بعض");
     try{
       await api("/rest/v1/reset", { recovery: code, pass: p1 });
@@ -845,7 +845,7 @@ function changePass(){
     <p class="hint" id="authErr"></p>`;
   $("#cpBtn").onclick = async ()=>{
     const o = $("#op").value, p1 = $("#np1").value.trim(), p2 = $("#np2").value.trim();
-    if(p1.length < 4) return authErr("كلمة السر قصيرة، ٤ حروف على الأقل");
+    if(p1.length < 6) return authErr("كلمة السر قصيرة، ٦ حروف على الأقل");
     if(p1 !== p2) return authErr("كلمتين السر مش زي بعض");
     try{ await api("/rest/v1/change_pass", { old:o, pass:p1 }); auth.pass = p1; showPanel(); toast("اتغيرت كلمة السر ✓"); }
     catch(e){ authErr(e.message === "bad pass" ? "كلمة السر الحالية غلط" : "مش قادر أغير، جرب تاني"); }
