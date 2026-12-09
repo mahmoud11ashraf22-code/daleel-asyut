@@ -583,7 +583,7 @@ function applySettings(){
   $("#notice").style.display = s.showNotice===false ? "none" : "flex";
   const wa = "https://wa.me/" + String(s.wa||"").replace(/\D/g,"");
   $("#ctaWa").href = wa + "?text=" + encodeURIComponent("عايز أضيف محلي في دليل أسيوط");
-  $("#barCall").href = wa + "?text=" + encodeURIComponent("عايز صنايعي من دليل أسيوط");
+  $("#barCall").href = wa + "?text=" + encodeURIComponent("عايز أضيف محلي في دليل أسيوط");
   if(s.title) document.title = s.title + " | نسخة تجريبية";
 }
 
